@@ -1,4 +1,3 @@
-### 张浩扬 · 河南科技大学 软件工程（2028 届）
 Python / AI 应用开发 / RAG 与质量保障
 
 - 🔭 正在做：[**kb-qa**](https://github.com/QIUYI79/kb-qa) —— 企业知识库智能问答系统（FastAPI + Chroma + JWT）
