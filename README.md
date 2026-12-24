@@ -1,4 +1,4 @@
-<h1 align="center">Python · AI Application Development · Test Engineering</h1>
+<h1 align="center">Python & Java · AI Application Development · Test Engineering</h1>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&center=true&vCenter=true&width=680&lines=Python+%2F+AI+Application+Development;Building+RAG+%26+Agent+Systems;Testing%2C+Evaluation+%26+Reliability" alt="Typing introduction">
@@ -10,11 +10,15 @@
   <img src="https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white" alt="Pydantic">
   <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy">
   <img src="https://img.shields.io/badge/Chroma-FF6B6B?style=for-the-badge" alt="Chroma">
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/RAG-6A5ACD?style=for-the-badge" alt="RAG">
-  <img src="https://img.shields.io/badge/Agent-Runtime-1F6FEB?style=for-the-badge" alt="Agent Runtime">
+  <img src="https://img.shields.io/badge/Agent_Runtime-1F6FEB?style=for-the-badge" alt="Agent Runtime">
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain">
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge" alt="LangGraph">
   <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis">
   <img src="https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white" alt="Celery">
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
