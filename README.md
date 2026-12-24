@@ -101,11 +101,3 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 - Dual-ended assertions across HTTP responses and MySQL state.
 - Request/response attachments in Allure; CI publishes the latest report to GitHub Pages.
 
----
-
-## GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=QIUYI79&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=QIUYI79&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages">
-</p>
