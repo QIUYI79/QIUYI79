@@ -48,8 +48,8 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 
 | Experiment | Result |
 | --- | --- |
-| RAG retrieval, 40-case eval set (fact / multi-hop / colloquial / refusal) | hit@3 **93.8%** baseline → **96.9%** with conditional query rewrite → **100%** with + rerank; refusal accuracy & citation validity **100%** |
-| Query rewrite latency trade-off | Full rewrite doubled latency; conditional trigger (colloquial queries only) kept the hit-rate gain and brought formal-query latency back to 3.5–5s |
+| RAG retrieval, 30-case ablation across 11 configs (real bge embeddings, top_k=5) | chunking fixed → markdown + parent-child: hit@3 **46.7% → 66.7%**; + rerank hit@3 **66.7%**, MRR **0.7083** (best), latency 112 → 899ms; full query rewrite **0 gain**, HyDE 5.4s — measured, then left off by default |
+| What did not work (measured) | Query rewrite full: 0 gain; HyDE: hit@5 up but 5.4s latency (~48x); hybrid BM25: recall up, hit@1 down — all default-off, enabled per scenario |
 | Context compression | 50-turn history: 15,806 → 1,438 tokens (**−91%**) via sliding window + summary |
 | Agent cost | Agent mode (4 decide steps) = 5,130 tokens ≈ **11×** fast path (468) — measured via per-call JSONL cost log |
 | Streaming | First-token latency **467ms**, 125 chunks over 4,734ms total |
@@ -86,7 +86,7 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 
 ### [kb-qa-monorepo](https://github.com/QIUYI79/kb-qa-monorepo)
 
-**Multi-tenant RAG platform + reusable agent runtime + interview agent. hit@3 93.8% → 100% via measured ablation.**
+**Multi-tenant RAG platform + reusable agent runtime + interview agent. 11-config retrieval ablation: chunking + rerank take hit@3 46.7% → 66.7%.**
 
 - `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, async document ingestion (Celery + Redis), retrieval with conditional query rewrite + rerank, citation verification.
 - `packages/agent_runtime` — Tool Registry, decide–act loop, structured Decision validation, retry/backoff, streaming, cost logging.
