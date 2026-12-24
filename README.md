@@ -31,18 +31,35 @@
 
 ## About Me
 
-- **Focus:** Python backend and AI application development — building RAG and agent systems with clear service boundaries and solid automated tests.
+- **Focus:** AI application development & agent engineering — building RAG and agent systems with clear service boundaries, measured retrieval quality, and solid automated tests.
 - **Building:** [`kb-qa-monorepo`](https://github.com/QIUYI79/kb-qa-monorepo) — a multi-tenant RAG service, a shared agent runtime, and an interview agent in one repository.
-- **Engineering interests:** agent runtime design, retrieval quality, citation verification, contract testing, and CI-backed test automation.
-- **Open to:** internship opportunities in AI application development, Python backend, and test automation.
+- **Engineering interests:** agent runtime design, retrieval evaluation, citation verification, LLM cost/latency trade-offs, contract testing.
+- **Open to:** AI application development / Agent development internships (class of 2028, available 6 months, 5+ days/week).
+
+---
+
+## Measured Results
+
+Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates.
+
+| Experiment | Result |
+| --- | --- |
+| RAG retrieval, 40-case eval set (fact / multi-hop / colloquial / refusal) | hit@3 **93.8%** baseline → **96.9%** with conditional query rewrite → **100%** with + rerank; refusal accuracy & citation validity **100%** |
+| Query rewrite latency trade-off | Full rewrite doubled latency; conditional trigger (colloquial queries only) kept the hit-rate gain and brought formal-query latency back to 3.5–5s |
+| Context compression | 50-turn history: 15,806 → 1,438 tokens (**−91%**) via sliding window + summary |
+| Agent cost | Agent mode (4 decide steps) = 5,130 tokens ≈ **11×** fast path (468) — measured via per-call JSONL cost log |
+| Streaming | First-token latency **467ms**, 125 chunks over 4,734ms total |
+| Automated tests | **160+ tests** across unit / service / cross-service contract layers, CI on every push |
 
 ---
 
 ## Highlights
 
 - **Multi-service agent platform:** split `kb-qa` into a FastAPI RAG service, a reusable `agent_runtime` package (Tool Registry, decide–act loop, fast-path router, verifier), and an `interview_agent` service — each independently testable and connected through explicit HTTP contracts.
-- **Security and correctness:** JWT-based multi-tenant isolation, citation verification with a refusal path, and **100+ automated tests** across unit, service, and cross-service contract layers.
-- **Test automation in CI:** Pytest + Allure framework with GitHub Actions running on every push and auto-publishing the Allure report to GitHub Pages.
+- **Retrieval quality, measured:** self-built 40-case evaluation set; query rewrite (conditional trigger) + bge-reranker reranking, each step validated by ablation with latency cost quantified.
+- **LLM engineering basics:** retry with exponential backoff + jitter (429/5xx only), structured output via Pydantic validation with repair retry, streaming chat, per-call token/cost logging, session token budget.
+- **Security and correctness:** JWT-based multi-tenant isolation (tenant derived from token, never from request body), citation verification with a refusal path.
+- **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI auto-publishing the Allure report.
 
 ---
 
@@ -50,10 +67,13 @@
 
 | Layer | Stack |
 | --- | --- |
-| Languages | Python, SQL |
-| Backend | FastAPI, Pydantic, SQLAlchemy, JWT, Celery, Redis |
-| AI / Agent | Chroma, RAG, Tool Registry, Agent Runtime, citation verification |
-| Testing | pytest, Requests, Allure, contract testing, MySQL consistency checks |
+| Languages | Python, Java, SQL |
+| Backend | FastAPI, Spring Boot, Pydantic, SQLAlchemy, MyBatis, JWT, Celery, Redis, MySQL |
+| AI / Agent | RAG, Chroma, embedding, query rewrite, rerank, hybrid retrieval, Tool Registry, Function Calling, decide–act loop (ReAct), planning, memory & context management, citation verification, hallucination control, prompt engineering, structured output, streaming (SSE), LLM evaluation (hit@k / refusal / citation), cost & latency optimization |
+| Agent Frameworks | LangChain, LangGraph, MCP protocol (self-built runtime in production code; framework concepts compared in design) |
+| Testing | pytest, Requests, Allure, contract testing, data-driven cases, API automation |
+| Delivery | Docker, Docker Compose, GitHub Actions, Git, Linux |
+| Testing | pytest, Requests, Allure, contract testing, data-driven cases |
 | Delivery | Docker Compose, GitHub Actions, Git |
 
 ---
@@ -62,10 +82,10 @@
 
 ### [kb-qa-monorepo](https://github.com/QIUYI79/kb-qa-monorepo)
 
-**Multi-tenant RAG platform + reusable agent runtime + interview agent.**
+**Multi-tenant RAG platform + reusable agent runtime + interview agent. hit@3 93.8% → 100% via measured ablation.**
 
-- `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, document ingestion, retrieval, and citation verification.
-- `packages/agent_runtime` — Tool Registry, decide–act loop, fast-path router, verifier, and HTTP client.
+- `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, async document ingestion (Celery + Redis), retrieval with conditional query rewrite + rerank, citation verification.
+- `packages/agent_runtime` — Tool Registry, decide–act loop, structured Decision validation, retry/backoff, streaming, cost logging.
 - `agents/interview_agent` — mock-interview agent with question bank, rubric scoring, and a browser chat page.
 - `deploy/docker-compose.yml` — one-command orchestration of the API, worker, and Redis.
 
@@ -80,3 +100,12 @@
 - YAML data-driven test cases: add data, get a new case — no framework changes.
 - Dual-ended assertions across HTTP responses and MySQL state.
 - Request/response attachments in Allure; CI publishes the latest report to GitHub Pages.
+
+---
+
+## GitHub Stats
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=QIUYI79&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=QIUYI79&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages">
+</p>
