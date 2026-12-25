@@ -50,6 +50,8 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 | --- | --- |
 | RAG retrieval, 30-case ablation across 11 configs (real bge embeddings, top_k=5) | chunking fixed → markdown + parent-child: hit@3 **46.7% → 66.7%**; + rerank hit@3 **66.7%**, MRR **0.7083** (best), latency 112 → 899ms; full query rewrite **0 gain**, HyDE 5.4s — measured, then left off by default |
 | What did not work (measured) | Query rewrite full: 0 gain; HyDE: hit@5 up but 5.4s latency (~48x); hybrid BM25: recall up, hit@1 down — all default-off, enabled per scenario |
+| Tool selection, 30 fixed tasks × DeepSeek-V3 & Qwen2.5-7B | Current 5 tools: **100%** selection & argument validity on both models; minimal descriptions drop the 7B model to **86.7%**; coarse 2-tool design collapses argument validity to **83.3%** (V3) / **0%** (7B) — kept 5 tools, raw data in `docs/eval/` |
+| Prompt A/B, 45 tasks | strict prompt: completion 77.8% vs baseline 80.0%, P95 latency 20.2s vs 12.5s — kept baseline, measured then rejected |
 | Context compression | 50-turn history: 15,806 → 1,438 tokens (**−91%**) via sliding window + summary |
 | Agent cost | Agent mode (4 decide steps) = 5,130 tokens ≈ **11×** fast path (468) — measured via per-call JSONL cost log |
 | Streaming | First-token latency **467ms**, 125 chunks over 4,734ms total |
@@ -60,7 +62,7 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 ## Highlights
 
 - **Multi-service agent platform:** split `kb-qa` into a FastAPI RAG service, a reusable `agent_runtime` package (Tool Registry, decide–act loop, fast-path router, verifier), and an `interview_agent` service — each independently testable and connected through explicit HTTP contracts.
-- **Retrieval quality, measured:** self-built 40-case evaluation set; query rewrite (conditional trigger) + bge-reranker reranking, each step validated by ablation with latency cost quantified.
+- **Retrieval quality, measured:** 30-case, 11-config ablation — chunking gave the largest gain (hit@3 46.7% → 66.7%), rerank the best MRR (0.7083); query rewrite and HyDE were measured, then left off by default for latency.
 - **LLM engineering basics:** retry with exponential backoff + jitter (429/5xx only), structured output via Pydantic validation with repair retry, streaming chat, per-call token/cost logging, session token budget.
 - **Security and correctness:** JWT-based multi-tenant isolation (tenant derived from token, never from request body), citation verification with a refusal path.
 - **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI auto-publishing the Allure report.
@@ -77,8 +79,6 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 | Agent Frameworks | LangChain, LangGraph, MCP protocol (self-built runtime in production code; framework concepts compared in design) |
 | Testing | pytest, Requests, Allure, contract testing, data-driven cases, API automation |
 | Delivery | Docker, Docker Compose, GitHub Actions, Git, Linux |
-| Testing | pytest, Requests, Allure, contract testing, data-driven cases |
-| Delivery | Docker Compose, GitHub Actions, Git |
 
 ---
 
@@ -88,7 +88,7 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 
 **Multi-tenant RAG platform + reusable agent runtime + interview agent. 11-config retrieval ablation: chunking + rerank take hit@3 46.7% → 66.7%.**
 
-- `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, async document ingestion (Celery + Redis), retrieval with conditional query rewrite + rerank, citation verification.
+- `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, async document ingestion (Celery + Redis), retrieval evaluated across chunking / hybrid / rerank configs, citation verification.
 - `packages/agent_runtime` — Tool Registry, decide–act loop, structured Decision validation, retry/backoff, streaming, cost logging.
 - `agents/interview_agent` — mock-interview agent with question bank, rubric scoring, and a browser chat page.
 - `deploy/docker-compose.yml` — one-command orchestration of the API, worker, and Redis.
