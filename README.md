@@ -1,24 +1,28 @@
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:203A43,100:2C5364&height=220&section=header&text=Zhang%20Haoyang&fontSize=56&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=AI%20Agent%20Engineering%20%C2%B7%20RAG%20Systems%20%C2%B7%20Python%20%26%20Java&descAlignY=58&descSize=18" width="100%"/>
+<h1 align="center">AI Agent Engineering · RAG Systems · Python & Java</h1>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=2EA6FF&center=true&vCenter=true&width=760&lines=Building+Agent+Runtime+%26+RAG+Systems;Measured%2C+Not+Guessed%3A+Ablation-Driven+Design;191+Tests+%C2%B7+CI+%C2%B7+Docker+%C2%B7+MCP+%C2%B7+SSE;Open+to+AI+%2F+Agent+Development+Internships" alt="Typing introduction"/>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=2EA6FF&center=true&vCenter=true&width=760&lines=Building+Agent+Runtime+%26+RAG+Systems;Measured%2C+Not+Guessed%3A+Ablation-Driven+Design;191+Tests+%C2%B7+CI+%C2%B7+Docker+%C2%B7+MCP+%C2%B7+SSE;Open+to+AI+%2F+Agent+Development+Internships" alt="Typing introduction"/>
+</p>
 
-<br/>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot"/>
+  <img src="https://img.shields.io/badge/RAG-6A5ACD?style=for-the-badge" alt="RAG"/>
+  <img src="https://img.shields.io/badge/Agent_Runtime-1F6FEB?style=for-the-badge" alt="Agent Runtime"/>
+</p>
 
-<img src="https://skillicons.dev/icons?i=python,fastapi,java,spring,mysql,redis,docker,git,githubactions,linux&theme=dark&perline=10" alt="Tech stack icons"/>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/RAG-6A5ACD?style=for-the-badge" alt="RAG"/>
-<img src="https://img.shields.io/badge/Agent_Runtime-1F6FEB?style=for-the-badge" alt="Agent Runtime"/>
-<img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain"/>
-<img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge" alt="LangGraph"/>
-<img src="https://img.shields.io/badge/MCP-000000?style=for-the-badge" alt="MCP"/>
-<img src="https://img.shields.io/badge/SSE_Streaming-FF6B35?style=for-the-badge" alt="SSE"/>
-<img src="https://img.shields.io/badge/Chroma-FF6B6B?style=for-the-badge" alt="Chroma"/>
-<img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"/>
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain"/>
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge" alt="LangGraph"/>
+  <img src="https://img.shields.io/badge/MCP-000000?style=for-the-badge" alt="MCP"/>
+  <img src="https://img.shields.io/badge/SSE_Streaming-FF6B35?style=for-the-badge" alt="SSE"/>
+  <img src="https://img.shields.io/badge/Chroma-FF6B6B?style=for-the-badge" alt="Chroma"/>
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"/>
+</p>
 
 ---
 
@@ -125,15 +129,3 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - Request/response attachments in Allure; CI publishes the latest report to GitHub Pages.
 
 
----
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=QIUYI79&show_icons=true&theme=tokyonight&hide_border=true&hide=rank&bg_color=0D1117" height="165" alt="GitHub stats"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=QIUYI79&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117" height="165" alt="Top languages"/>
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2C5364,50:203A43,100:0F2027&height=90&section=footer" width="100%"/>
-
-</div>
