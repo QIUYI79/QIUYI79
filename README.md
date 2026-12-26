@@ -54,8 +54,8 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 | Prompt A/B, 45 tasks | strict prompt: completion 77.8% vs baseline 80.0%, P95 latency 20.2s vs 12.5s — kept baseline, measured then rejected |
 | Context compression | 50-turn history: 15,806 → 1,438 tokens (**−91%**) via sliding window + summary |
 | Agent cost | Agent mode (4 decide steps) = 5,130 tokens ≈ **11×** fast path (468) — measured via per-call JSONL cost log |
-| Streaming | First-token latency **467ms**, 125 chunks over 4,734ms total |
-| Automated tests | **160+ tests** across unit / service / cross-service contract layers, CI on every push |
+| Streaming | `stream_chat` first-token **467ms** (125 chunks / 4,734ms); kb-qa API true SSE endpoint `POST /api/v1/rag/stream` first-token **1,653ms** (single measured request, not an SLA) |
+| Automated tests | root **191 passed**, kb-qa **172 passed** across unit / service / cross-service contract layers, CI on every push |
 
 ---
 
@@ -64,7 +64,9 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 - **Multi-service agent platform:** split `kb-qa` into a FastAPI RAG service, a reusable `agent_runtime` package (Tool Registry, decide–act loop, fast-path router, verifier), and an `interview_agent` service — each independently testable and connected through explicit HTTP contracts.
 - **Retrieval quality, measured:** 30-case, 11-config ablation — chunking gave the largest gain (hit@3 46.7% → 66.7%), rerank the best MRR (0.7083); query rewrite and HyDE were measured, then left off by default for latency.
 - **LLM engineering basics:** retry with exponential backoff + jitter (429/5xx only), structured output via Pydantic validation with repair retry, streaming chat, per-call token/cost logging, session token budget.
-- **Security and correctness:** JWT-based multi-tenant isolation (tenant derived from token, never from request body), citation verification with a refusal path.
+- **Security and correctness:** JWT-based multi-tenant isolation (tenant derived from token, never from request body), direct/indirect prompt-injection guards wired into the main path, tenant-escalation regression tests, secret redaction in logs, citation verification with a refusal path.
+- **Reliability engineering:** three-tier error taxonomy (retryable / non-retryable / manual), timeout + backoff retries, refund idempotency keys, primary-to-fallback model degradation; deterministic clarification rules intercept underspecified requests before any LLM call.
+- **Session memory & storage:** per-session memory wired into the main path with an optional Redis backend (TTL renewal, in-process LRU fallback on Redis failure); MCP tool switch (stdio, default off) falls back to HTTP on any failure; delete-then-search invisibility covered by regression tests.
 - **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI auto-publishing the Allure report.
 
 ---
@@ -89,7 +91,7 @@ Numbers below are from my own evaluation runs on `kb-qa-monorepo`, not estimates
 **Multi-tenant RAG platform + reusable agent runtime + interview agent. 11-config retrieval ablation: chunking + rerank take hit@3 46.7% → 66.7%.**
 
 - `services/kb-qa` — FastAPI RAG service with JWT tenant isolation, async document ingestion (Celery + Redis), retrieval evaluated across chunking / hybrid / rerank configs, citation verification.
-- `packages/agent_runtime` — Tool Registry, decide–act loop, structured Decision validation, retry/backoff, streaming, cost logging.
+- `packages/agent_runtime` — self-built runtime: Tool Registry, decide–act loop, structured Decision validation, session memory, MCP switch with HTTP fallback, clarification interception, error taxonomy + idempotency + model fallback, prompt-injection guards, SSE step events, per-call cost logging.
 - `agents/interview_agent` — mock-interview agent with question bank, rubric scoring, and a browser chat page.
 - `deploy/docker-compose.yml` — one-command orchestration of the API, worker, and Redis.
 
