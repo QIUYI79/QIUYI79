@@ -76,7 +76,7 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 
 ## Featured Projects
 
-### [kb-qa-monorepo](https://github.com/QIUYI79/kb-qa-monorepo)
+### [agent-runtime-rag-platform](https://github.com/QIUYI79/agent-runtime-rag-platform)
 
 **Self-built Agent Runtime + privately deployable AI assistant (interview scenario) on a multi-tenant RAG service — 12-chapter engineering build, every module measured.**
 
@@ -85,9 +85,9 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - `agents/interview_agent` — the assistant on top: knowledge QA + mock interviews with question bank and rubric scoring, browser chat page, privately deployable via Docker Compose.
 - `evals/` + `docs/eval/` — frozen 45-task eval set, ablation raw data, A/B reports, trace waterfall and replay.
 
-### [api_auto_test](https://github.com/QIUYI79/api_auto_test)
+### [api-automation-framework](https://github.com/QIUYI79/api-automation-framework)
 
-[![Python Test CI](https://github.com/QIUYI79/api_auto_test/actions/workflows/python-test.yml/badge.svg)](https://github.com/QIUYI79/api_auto_test/actions/workflows/python-test.yml)
+[![Python Test CI](https://github.com/QIUYI79/api-automation-framework/actions/workflows/python-test.yml/badge.svg)](https://github.com/QIUYI79/api-automation-framework/actions/workflows/python-test.yml)
 [![Allure Report](https://img.shields.io/badge/Allure%20Report-live-brightgreen)](https://qiuyi79.github.io/api_auto_test/)
 
 **API automation framework with a live Allure report in CI — the testing discipline behind the agent platform.**
