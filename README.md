@@ -29,7 +29,7 @@
 ## 👋 About Me
 
 <div align="center">
-  <img src="assets/terminal.svg?v=3" width="860" alt="Terminal session: zhang-haoyang, AI Agent Engineering and RAG Systems. I build agent systems end-to-end — a self-built Agent Runtime (decide-act loop, tool registry, verifier, session memory, MCP switch), a multi-tenant RAG service, and a privately deployable AI assistant, in one monorepo. Every design choice is measured: retrieval ablation hit@3 46.7% to 66.7% across 11 configs (MRR 0.7083), tool selection 100% on DeepSeek-V3 and Qwen2.5-7B, 191 + 172 tests passing with CI and Docker. Open to AI Application / Agent Development internships, class of 2028."/>
+  <img src="assets/terminal.svg?v=4" width="860" alt="Terminal session: zhang-haoyang, AI Agent Engineering and RAG Systems. I build agent systems end-to-end — a self-built Agent Runtime (decide-act loop, tool registry, verifier, session memory, MCP switch), a multi-tenant RAG service, and a privately deployable AI assistant, in one monorepo. Every design choice is measured: retrieval ablation hit@3 46.7% to 66.7% across 11 configs (MRR 0.7083), tool selection 100% on DeepSeek-V3 and Qwen2.5-7B, 191 + 172 tests passing with CI and Docker. Open to AI Application / Agent Development internships, class of 2028."/>
 </div>
 
 ---
