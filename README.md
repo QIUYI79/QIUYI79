@@ -28,38 +28,8 @@
 
 ## 👋 About Me
 
-<table>
-<tr>
-<td width="62%" valign="top">
-
-**I build agent systems end-to-end** — a self-built Agent Runtime (decide–act loop, tool registry, verifier, session memory, MCP switch), a multi-tenant RAG service, and a privately deployable AI assistant for interview scenarios, in one monorepo.
-
-**Every design choice is measured.** Retrieval strategy, tool granularity, prompt variants — each decided by ablation data, not intuition.
-
-**Open to:** AI Application / Agent Development internships — class of 2028, 6 months, 5+ days/week, Hangzhou / Shanghai preferred.
-
-</td>
-<td width="38%" valign="top">
-
-```yaml
-focus: Agent Runtime · RAG · Evaluation
-building: agent-runtime-rag-platform
-tests: 191 root + 172 service
-deploy: Docker Compose · CI
-stack: Python · Java · FastAPI · Spring
-```
-
-</td>
-</tr>
-</table>
-
 <div align="center">
-
-| 🎯 Retrieval Ablation | 🛠 Tool Selection | ✅ Engineering |
-|:---:|:---:|:---:|
-| hit@3 **46.7% → 66.7%** | **100%** on two models | **191 + 172** tests passing |
-| 11 configs, MRR **0.7083** | 30 tasks, DeepSeek-V3 + Qwen2.5-7B | CI · Docker · Contract tests |
-
+  <img src="assets/terminal.svg" width="860" alt="Terminal session: zhang-haoyang, AI Agent Engineering and RAG Systems. I build agent systems end-to-end — a self-built Agent Runtime (decide-act loop, tool registry, verifier, session memory, MCP switch), a multi-tenant RAG service, and a privately deployable AI assistant, in one monorepo. Every design choice is measured: retrieval ablation hit@3 46.7% to 66.7% across 11 configs (MRR 0.7083), tool selection 100% on DeepSeek-V3 and Qwen2.5-7B, 191 + 172 tests passing with CI and Docker. Open to AI Application / Agent Development internships, class of 2028."/>
 </div>
 
 ---
