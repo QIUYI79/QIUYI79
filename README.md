@@ -1,7 +1,7 @@
 <h1 align="center">AI Agent Engineering · RAG Systems · Python & Java</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=2EA6FF&center=true&vCenter=true&width=760&lines=Building+Agent+Runtime+%26+RAG+Systems;Measured%2C+Not+Guessed%3A+Ablation-Driven+Design;191+Tests+%C2%B7+CI+%C2%B7+Docker+%C2%B7+MCP+%C2%B7+SSE;Open+to+AI+%2F+Agent+Development+Internships" alt="Typing introduction"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=900&color=2EA6FF&center=true&vCenter=true&width=760&lines=Building+Agent+Runtime+%26+RAG+Systems;Java+%2B+Python+Dual-Stack+Multi-Agent+Platform;Measured%2C+Not+Guessed%3A+Ablation-Driven+Design;191+Tests+%C2%B7+CI+%C2%B7+Docker+%C2%B7+MCP+%C2%B7+SSE;Open+to+AI+%2F+Agent+Development+Internships" alt="Typing introduction"/>
 </p>
 
 <p align="center">
@@ -58,6 +58,7 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - **Security engineered in:** JWT multi-tenant isolation (tenant derived from token, never from request body), direct/indirect prompt-injection guards in the main path, tenant-escalation regression tests, secret redaction in logs and traces.
 - **Reliability engineering:** three-tier error taxonomy, timeout + backoff retries, idempotency keys, primary-to-fallback model degradation, deterministic clarification interception before any LLM call.
 - **Session memory & MCP:** per-session memory with Redis backend (TTL renewal, in-process fallback), MCP tool switch with HTTP fallback, delete-then-search invisibility covered by regression tests.
+- **Dual-stack enterprise build:** Spring Boot 4 business layer with real RBAC (role/permission tables, annotation-driven checks, 401/403 interceptor) and tenant isolation verified by cross-tenant attack cases; Python LangGraph multi-agent gateway in progress — framework orchestration where it pays, hand-built where it matters.
 - **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI publishing the Allure report.
 
 ---
@@ -67,9 +68,9 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 | Layer | Stack |
 | --- | --- |
 | Languages | Python, Java, SQL |
-| Backend | FastAPI, Spring Boot, Pydantic, SQLAlchemy, MyBatis, JWT, Celery, Redis, MySQL |
+| Backend | FastAPI, Spring Boot 4, MyBatis-Plus, Pydantic, SQLAlchemy, JWT, RBAC, Celery, Redis, MySQL |
 | AI / Agent | RAG, Chroma, embeddings, rerank, hybrid retrieval, Tool Registry, Function Calling, decide–act loop (ReAct), planning, memory & context management, citation verification, hallucination control, prompt engineering, structured output, SSE streaming, LLM evaluation (hit@k / MRR / ablation / A/B), cost & latency optimization |
-| Agent Frameworks | LangChain, LangGraph, MCP protocol — self-built runtime in the core path, framework orchestration in the next dual-stack build |
+| Agent Frameworks | LangChain, LangGraph, MCP protocol — self-built runtime in the first platform, LangGraph orchestration in the dual-stack platform |
 | Testing | pytest, Requests, Allure, contract testing, data-driven cases, API automation |
 | Delivery | Docker, Docker Compose, GitHub Actions, Git, Linux |
 
@@ -85,6 +86,16 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - `services/kb-qa` — multi-tenant RAG service: JWT tenant isolation, Celery async ingestion, structure-aware + parent-child chunking, rerank / hybrid / HyDE switches, citation verification, true SSE streaming endpoint.
 - `agents/interview_agent` — the assistant on top: knowledge QA + mock interviews with question bank and rubric scoring, browser chat page, privately deployable via Docker Compose.
 - `evals/` + `docs/eval/` — frozen 45-task eval set, ablation raw data, A/B reports, trace waterfall and replay.
+
+### [dualstack-multiagent-platform](https://github.com/QIUYI79/dualstack-multiagent-platform)
+
+**Java + Python dual-stack multi-agent business assistant — Spring Boot enterprise layer (tenant / RBAC / session) with a LangGraph agent gateway. Java business layer live and acceptance-tested; Python gateway in progress.**
+
+- `java-service` — Spring Boot 4.2.1 + MyBatis-Plus + MySQL 8: multi-tenant registration/login, JWT auth, BCrypt passwords.
+- **Real RBAC:** `sys_role` / `sys_permission` / `sys_role_permission` tables, permission codes (`chat:use`, `kb:upload`, `kb:delete`, `user:manage`), `@RequirePermission` annotation + interceptor returning 401/403 — MEMBER uploading returns 403, verified.
+- **Tenant isolation:** tenant derived only from JWT, request-body tenantId ignored; every query carries `tenant_id + user_id`, cross-tenant access returns 404 — verified with forged-id attack cases.
+- Conversation/message persistence, unified `ApiResponse<T>`, global exception handling, parameter validation.
+- `python-agent` — FastAPI + LangGraph Router / RAG / Review agents, HMAC-signed internal calls and cross-stack trace (in progress).
 
 ### [api-automation-framework](https://github.com/QIUYI79/api-automation-framework)
 
