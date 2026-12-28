@@ -89,13 +89,14 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 
 ### [dualstack-multiagent-platform](https://github.com/QIUYI79/dualstack-multiagent-platform)
 
-**Java + Python dual-stack multi-agent business assistant — Spring Boot enterprise layer (tenant / RBAC / session) with a LangGraph agent gateway. Java business layer live and acceptance-tested; Python gateway in progress.**
+**Java + Python dual-stack multi-agent business assistant — Spring Boot enterprise layer (tenant / RBAC / session) with a LangGraph agent gateway. Both stacks live and integrated: HMAC-signed internal calls, cross-stack trace, acceptance-tested end to end.**
 
 - `java-service` — Spring Boot 4.2.1 + MyBatis-Plus + MySQL 8: multi-tenant registration/login, JWT auth, BCrypt passwords.
 - **Real RBAC:** `sys_role` / `sys_permission` / `sys_role_permission` tables, permission codes (`chat:use`, `kb:upload`, `kb:delete`, `user:manage`), `@RequirePermission` annotation + interceptor returning 401/403 — MEMBER uploading returns 403, verified.
 - **Tenant isolation:** tenant derived only from JWT, request-body tenantId ignored; every query carries `tenant_id + user_id`, cross-tenant access returns 404 — verified with forged-id attack cases.
 - Conversation/message persistence, unified `ApiResponse<T>`, global exception handling, parameter validation.
-- `python-agent` — FastAPI + LangGraph Router / RAG / Review agents, HMAC-signed internal calls and cross-stack trace (in progress).
+- `python-agent` — FastAPI + LangGraph Router / RAG / Tool / Review agents: model routing, per-tenant Chroma collections, bge retrieval + rerank, cited answers, AST-whitelisted tool execution, verdict retry.
+- **Dual-stack integration:** tenant injected from JWT only, HMAC-signed Java→Python calls (unsigned direct calls return 401), trace id propagated across stacks, conversations persisted in MySQL.
 
 ### [api-automation-framework](https://github.com/QIUYI79/api-automation-framework)
 
