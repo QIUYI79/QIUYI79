@@ -58,7 +58,7 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - **Security engineered in:** JWT multi-tenant isolation (tenant derived from token, never from request body), direct/indirect prompt-injection guards in the main path, tenant-escalation regression tests, secret redaction in logs and traces.
 - **Reliability engineering:** three-tier error taxonomy, timeout + backoff retries, idempotency keys, primary-to-fallback model degradation, deterministic clarification interception before any LLM call.
 - **Session memory & MCP:** per-session memory with Redis backend (TTL renewal, in-process fallback), MCP tool switch with HTTP fallback, delete-then-search invisibility covered by regression tests.
-- **Dual-stack enterprise build:** Spring Boot 4 business layer with real RBAC (role/permission tables, annotation-driven checks, 401/403 interceptor) and tenant isolation verified by cross-tenant attack cases; Python LangGraph multi-agent gateway in progress — framework orchestration where it pays, hand-built where it matters.
+- **Dual-stack enterprise build:** Spring Boot 4 business layer with real RBAC (role/permission tables, annotation-driven checks, 401/403 interceptor) and tenant isolation verified by cross-tenant attack cases; Python LangGraph Router/RAG/Tool/Review gateway integrated over HMAC-signed calls with cross-stack trace — framework orchestration where it pays, hand-built where it matters.
 - **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI publishing the Allure report.
 
 ---
