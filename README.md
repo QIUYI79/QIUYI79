@@ -58,7 +58,7 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - **Security engineered in:** JWT multi-tenant isolation (tenant derived from token, never from request body), direct/indirect prompt-injection guards in the main path, tenant-escalation regression tests, secret redaction in logs and traces.
 - **Reliability engineering:** three-tier error taxonomy, timeout + backoff retries, idempotency keys, primary-to-fallback model degradation, deterministic clarification interception before any LLM call.
 - **Session memory & MCP:** per-session memory with Redis backend (TTL renewal, in-process fallback), MCP tool switch with HTTP fallback, delete-then-search invisibility covered by regression tests.
-- **Dual-stack enterprise build:** Spring Boot 4 business layer with real RBAC (role/permission tables, annotation-driven checks, 401/403 interceptor) and tenant isolation verified by cross-tenant attack cases; Python LangGraph Router/RAG/Tool/Review gateway integrated over HMAC-signed calls with cross-stack trace — framework orchestration where it pays, hand-built where it matters.
+- **Dual-stack enterprise build:** Spring Boot 4 business layer with real RBAC (role/permission tables, annotation-driven checks, 401/403 interceptor) and tenant isolation verified by cross-tenant attack cases; Python LangGraph Router/RAG/Tool/Review gateway with LangChain document loading/splitting, semantic citation verification (number check + embedding cosine, fabricated numbers intercepted), web frontend, Docker Compose one-click — integrated over HMAC-signed calls with cross-stack trace — framework orchestration where it pays, hand-built where it matters.
 - **Testing as a differentiator:** Pytest + Allure framework, YAML data-driven cases, dual-ended HTTP + MySQL assertions, GitHub Actions CI publishing the Allure report.
 
 ---
@@ -95,7 +95,9 @@ Numbers below are from my own evaluation runs, reproducible from data in the rep
 - **Real RBAC:** `sys_role` / `sys_permission` / `sys_role_permission` tables, permission codes (`chat:use`, `kb:upload`, `kb:delete`, `user:manage`), `@RequirePermission` annotation + interceptor returning 401/403 — MEMBER uploading returns 403, verified.
 - **Tenant isolation:** tenant derived only from JWT, request-body tenantId ignored; every query carries `tenant_id + user_id`, cross-tenant access returns 404 — verified with forged-id attack cases.
 - Conversation/message persistence, unified `ApiResponse<T>`, global exception handling, parameter validation.
-- `python-agent` — FastAPI + LangGraph Router / RAG / Tool / Review agents: model routing, per-tenant Chroma collections, bge retrieval + rerank, cited answers, AST-whitelisted tool execution, verdict retry.
+- `python-agent` — FastAPI + LangGraph Router / RAG / Tool / Review agents: model routing, LangChain loaders + structure-aware splitting, per-tenant Chroma collections, bge retrieval + rerank, MD5 ingest dedupe, AST-whitelisted tool execution.
+- **Semantic citation verification:** three layers — citation exists, numbers in the sentence must appear in the cited source, embedding cosine above threshold; fabricated-number answers intercepted in self-test (true answer 0.9161 passes, 5→30 days fabrication blocked by number check), retry once then explicit refusal.
+- **Web frontend + Docker:** static page served by Spring Boot (login / upload / chat / citation sources / verdict / trace), Docker Compose brings up MySQL + Java + Python in one command.
 - **Dual-stack integration:** tenant injected from JWT only, HMAC-signed Java→Python calls (unsigned direct calls return 401), trace id propagated across stacks, conversations persisted in MySQL.
 
 ### [api-automation-framework](https://github.com/QIUYI79/api-automation-framework)
